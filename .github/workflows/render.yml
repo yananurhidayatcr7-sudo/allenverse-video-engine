@@ -1,0 +1,32 @@
+name: AllenVerse Cloud Render
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+           - name: Install Chromium
+        run:run: npx remotion browser ensure
+        - name: Install dependencies
+        run: npm ci
+
+      - name: Render Oddbean Shorts
+        run: npx remotion render src/index.ts OddbeanShorts out/oddbean-shorts.mp4
+
+      - name: Upload rendered video
+        uses: actions/upload-artifact@v4
+        with:
+          name: oddbean-shorts
+          path: out/oddbean-shorts.mp4
