@@ -17,10 +17,11 @@ jobs:
           node-version: 22
           cache: npm
 
-           - name: Install Chromium
-        run:run: npx remotion browser ensure
-        - name: Install dependencies
+      - name: Install dependencies
         run: npm ci
+
+      - name: Prepare Remotion browser
+        run: npx remotion browser ensure
 
       - name: Render Oddbean Shorts
         run: npx remotion render src/index.ts OddbeanShorts out/oddbean-shorts.mp4
